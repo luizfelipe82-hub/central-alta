@@ -29,10 +29,11 @@ small{display:block;margin-top:18px;opacity:.6;font-size:12px}
 <div class="c">
 <img src="/icon.svg?v=1" alt="">
 <h1>Central Alta Performance</h1>
-<p>Abrindo a sua Central… Ela abre só com a conta Claude do Dr. Luiz Felipe Farias.</p>
+<p id="tx">Ela abre só com a conta Claude do Dr. Luiz Felipe Farias.</p>
 <a class="b" id="ir" href="https://claude.ai/artifact/59CEB5LwnGeah1Bih5Zm4u">Abrir a Central</a>
+<p id="inst" style="display:none;font-size:13px;opacity:.85;margin-top:16px"><b>Instale como app:</b><br>iPhone: no Safari, toque em Compartilhar › <i>Adicionar à Tela de Início</i>.<br>Computador (Chrome ou Edge): ícone de instalar na barra de endereço.</p>
 <small>Uso restrito. Nenhum dado de paciente fica nesta página.</small>
 </div>
-<script>setTimeout(function(){location.replace("https://claude.ai/artifact/59CEB5LwnGeah1Bih5Zm4u");},600);</script>
+<script>(function(){var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;if(sa){document.getElementById("tx").textContent="Abrindo a sua Central…";setTimeout(function(){location.replace("https://claude.ai/artifact/59CEB5LwnGeah1Bih5Zm4u");},300);}else{document.getElementById("inst").style.display="block";}})();</script>
 </body>
 </html>
