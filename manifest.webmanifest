@@ -1,0 +1,19 @@
+{
+ "name": "Central ALTA · Dr. Luiz Felipe Farias",
+ "short_name": "Central ALTA",
+ "description": "Central Alta Performance — uso exclusivo do Dr. Luiz Felipe Farias.",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#23361F",
+ "theme_color": "#23361F",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "/icon.svg?v=1",
+   "sizes": "any",
+   "type": "image/svg+xml",
+   "purpose": "any"
+  }
+ ]
+}
