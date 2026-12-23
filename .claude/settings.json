@@ -1,0 +1,35 @@
+{
+  "env": {
+    "CLAUDE_SKIP_GATE_HOOK": "1"
+  },
+  "extraKnownMarketplaces": {
+    "agamm": { "source": { "source": "github", "repo": "agamm/claude-code-owasp" } },
+    "trailofbits": { "source": { "source": "github", "repo": "trailofbits/skills" } },
+    "agentic-framework": { "source": { "source": "github", "repo": "dralgorhythm/claude-agentic-framework" } }
+  },
+  "enabledPlugins": {
+    "owasp-security@agamm": true,
+    "agentic-framework@agentic-framework": true,
+    "insecure-defaults@trailofbits": true,
+    "sharp-edges@trailofbits": true,
+    "supply-chain-risk-auditor@trailofbits": true,
+    "differential-review@trailofbits": true,
+    "fp-check@trailofbits": true
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/crivo.sh\" prompt", "timeout": 3 } ] }
+    ],
+    "PreToolUse": [
+      { "matcher": "Bash|WebFetch|WebSearch|mcp__.*",
+        "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/crivo.sh\" pre", "timeout": 3 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "WebFetch|WebSearch|Read|mcp__.*",
+        "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/crivo.sh\" post", "timeout": 5 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/crivo.sh\" stop", "timeout": 3 } ] }
+    ]
+  }
+}
